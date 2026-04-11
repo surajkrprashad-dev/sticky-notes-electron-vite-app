@@ -1,0 +1,72 @@
+.app {
+  text-align: center;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px;
+  border-radius: 10px;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 2.5em;
+}
+
+.button-group {
+  margin: 20px 0;
+}
+
+.new-window-btn {
+  background: #fff;
+  color: #667eea;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.new-window-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.app-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.feature-section {
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.feature-section h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.feature-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.feature-section li {
+  padding: 10px 0;
+  font-size: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.feature-section li:last-child {
+  border-bottom: none;
+}

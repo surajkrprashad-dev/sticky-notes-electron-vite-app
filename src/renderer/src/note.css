@@ -1,0 +1,287 @@
+/* ------------------------------ GLOBAL RESET ------------------------------ */
+html,
+body,
+#root {
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ------------------------------ NOTE CARD ------------------------------ */
+.note {
+    background: #fffbea;
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-height: 220px;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    animation: notePulse 10s ease-in-out infinite,
+        idlePop 8s ease-in-out infinite;
+}
+
+/* Breathing shadow (soft lift) */
+@keyframes notePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        transform: translateY(0);
+    }
+
+    50% {
+        box-shadow: 0 10px 24px rgba(255, 220, 80, 0.25);
+        transform: translateY(-1px);
+    }
+}
+
+/* Idle pop (tiny bounce reminder) */
+@keyframes idlePop {
+
+    0%,
+    90%,
+    100% {
+        transform: scale(1);
+    }
+
+    92% {
+        transform: scale(1.05);
+        /* stronger pop */
+    }
+
+    94% {
+        transform: scale(0.97);
+        /* bounce back */
+    }
+
+    96% {
+        transform: scale(1.03);
+        /* second smaller pop */
+    }
+
+    98% {
+        transform: scale(0.99);
+        /* settle */
+    }
+}
+
+/* ------------------------------ ATTENTION BORDER SWEEP ------------------------------ */
+/* ------------------------------ ATTENTION BORDER SWEEP ------------------------------ */
+.note::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 0, 0.8) 50%, rgba(255, 255, 255, 0) 100%);
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    /* Reduced size for better single sweep */
+    z-index: -5;
+    animation: borderSweep 6s linear infinite;
+}
+
+/* Border sweep animation - LEFT TO RIGHT ONLY */
+@keyframes borderSweep {
+    0% {
+        background-position: -50% 0;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        background-position: 150% 0;
+        opacity: 0;
+    }
+}
+
+/* Hover glow (slightly brighter + lift) */
+.note:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 12px 28px rgba(255, 215, 0, 0.3);
+    transition: all 0.25s ease;
+}
+
+/* ------------------------------ HEADER ------------------------------ */
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.note-drag-handle {
+    user-select: none;
+    -webkit-app-region: drag;
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.note-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1a202c;
+    letter-spacing: 0.3px;
+}
+
+.note-title-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+    padding: 3px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.note-title-input:focus {
+    border-color: #facc15;
+    box-shadow: 0 0 6px rgba(250, 204, 21, 0.4);
+}
+
+/* ------------------------------ ACTION BUTTONS ------------------------------ */
+.note-actions {
+    display: flex;
+    gap: 4px;
+    -webkit-app-region: no-drag;
+}
+
+.note-action {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    color: #475569;
+    transition: all 0.2s ease;
+}
+
+.note-action:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: #111827;
+    transform: scale(1.08);
+}
+
+/* ------------------------------ CONTENT ------------------------------ */
+.note-content,
+.note-content-editable {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1e293b;
+    outline: none;
+    padding: 4px 0;
+    resize: none;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+    position: relative;
+    z-index: 3;
+    /* above the border sweep */
+}
+
+.note-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.note-content::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+.note-content-editable {
+    background: #fffef5;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+/* ------------------------------ FOOTER ------------------------------ */
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.pinned-to {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ------------------------------ POPUP ------------------------------ */
+.hide-duration-popup {
+    position: absolute;
+    top: 36px;
+    right: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    z-index: 20;
+    animation: fadeIn 0.25s ease forwards;
+    min-width: 130px;
+}
+
+.hide-duration-popup p {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.hide-duration-popup button {
+    width: 100%;
+    background: #f1f5f9;
+    border: none;
+    padding: 5px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #475569;
+    transition: all 0.2s ease;
+}
+
+.hide-duration-popup button:hover {
+    background: #e2e8f0;
+    color: #111827;
+}
+
+/* ------------------------------ BASIC FADE-IN ------------------------------ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
