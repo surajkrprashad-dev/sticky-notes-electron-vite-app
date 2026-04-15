@@ -45,36 +45,7 @@ const Note = ({ note, onEdit, onDelete, onTogglePin }) => {
         <p>{note.content}</p>
       </div>
     </div>
-    // <div className="note">
-    //   <div className="note-header">
-    //     <div className="note-drag-handle" id="drag-handle">
-    //       <div className="note-title">{note.title}</div>
-    //     </div>
-    //     <div className="note-actions">
-    //       <button
-    //         className={`note-action ${note.pinned ? 'pinned' : ''}`}
-    //         onClick={handleFloat}
-    //         title={note.pinned ? 'Unpin' : 'Pin'}
-    //       >
-    //         {note.pinned ? '📌' : '📄'}
-    //       </button>
-    //       <button className="note-action" onClick={() => onEdit(note)} title="Edit">
-    //         ✏️
-    //       </button>
-    //       <button className="note-action" onClick={() => onDelete(note.id)} title="Delete">
-    //         🗑️
-    //       </button>
-    //     </div>
-    //   </div>
-    //   <textarea className="note-content" value={note.content} readOnly />
-    //   <div className="note-footer">
-    //     <div className="pinned-to">
-    //       <span>📌</span>
-    //       <span>{note.pinnedTo || 'All Apps'}</span>
-    //     </div>
-    //     <div className="note-date">{formatDate(note.updatedAt)}</div>
-    //   </div>
-    // </div>
+
   )
 }
 
