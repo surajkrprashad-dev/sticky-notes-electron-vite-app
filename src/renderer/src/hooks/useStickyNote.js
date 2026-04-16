@@ -93,9 +93,8 @@ export const useNotes = () => {
   }
 
   const syncNotes = async () => {
-    // This would sync with external services
     console.log('Syncing notes...')
-    await loadNotes() // Reload notes after sync
+    await loadNotes()
   }
 
   return {
@@ -103,7 +102,7 @@ export const useNotes = () => {
     addNote,
     updateNote,
     deleteNote,
-    togglePin, // Add the togglePin function
+    togglePin, 
     syncNotes
   }
 }
