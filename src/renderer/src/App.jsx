@@ -3,8 +3,6 @@ import Note from './components/Note'
 import NoteEditor from './components/NoteEditor'
 import SyncStatus from './components/SyncStatus'
 import { useNotes } from './hooks/useNotes'
-// import './App.css'
-
 function App() {
   const { notes, addNote, updateNote, deleteNote, togglePin, syncNotes } = useNotes()
   const [isEditorOpen, setIsEditorOpen] = useState(false)

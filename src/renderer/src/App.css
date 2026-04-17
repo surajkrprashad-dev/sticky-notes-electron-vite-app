@@ -43,6 +43,15 @@
   max-width: 800px;
   margin: 0 auto;
 }
+.feature-section li {
+  padding: 10px 0;
+  font-size: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.feature-section li:last-child {
+  border-bottom: none;
+}
 
 .feature-section {
   background: #f8f9fa;
@@ -61,12 +70,3 @@
   padding: 0;
 }
 
-.feature-section li {
-  padding: 10px 0;
-  font-size: 18px;
-  border-bottom: 1px solid #eee;
-}
-
-.feature-section li:last-child {
-  border-bottom: none;
-}
